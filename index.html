@@ -18,15 +18,18 @@
   --gruen-tint:#E1E9E0;
   --gold:#B8963E;
   --gold-tint:#F1E7D0;
+  --blau:#1E4D8C;
+  --blau-dark:#163A6B;
+  --blau-tint:#DCE6F2;
   --paper:#F6F7F4;
   --paper-raised:#FFFFFF;
-  --ink:#1D211D;
-  --ink-soft:#54594F;
-  --ink-faint:#82877E;
+  --ink:#16233D;
+  --ink-soft:#4C5A72;
+  --ink-faint:#7C879C;
   --stein:#E7E5DC;
   --stein-dark:#CFCCC0;
-  --shadow-sm:0 2px 8px rgba(29,33,29,0.06);
-  --shadow-md:0 12px 32px rgba(29,33,29,0.10);
+  --shadow-sm:0 2px 8px rgba(22,35,61,0.07);
+  --shadow-md:0 12px 32px rgba(22,35,61,0.12);
   --radius-sm:8px;
   --radius-md:14px;
   --radius-lg:22px;
@@ -107,7 +110,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .nav-toggle{display:none;background:none;border:1px solid var(--stein-dark);border-radius:8px;padding:8px 10px;cursor:pointer;}
 .nav-toggle svg{width:20px;height:20px;}
 
-@media (max-width:980px){
+@media (max-width:1200px){
   .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper-raised);
     flex-direction:column;padding:10px;border-bottom:1px solid var(--stein-dark);box-shadow:var(--shadow-md);
     justify-content:flex-start;}
@@ -198,6 +201,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tone-gruen:hover{border-color:var(--gruen);}
 .tone-gold .icon-badge{background:var(--gold-tint);color:var(--gold);}
 .tone-gold:hover{border-color:var(--gold);}
+.tone-blau .icon-badge{background:var(--blau-tint);color:var(--blau);}
+.tone-blau:hover{border-color:var(--blau);}
 
 /* ============ CONTACT STRIP (home) ============ */
 .contact-strip{
@@ -205,7 +210,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;
 }
 .contact-strip h2{color:#fff;font-size:1.7rem;}
-.contact-strip p{color:#C7CBC1;margin-top:10px;}
+.contact-strip p{color:#B7C2D6;margin-top:10px;}
 .contact-strip .details{display:flex;flex-direction:column;gap:10px;font-size:0.94rem;}
 .contact-strip .details div{display:flex;gap:10px;align-items:flex-start;}
 .contact-strip .details svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--gold);}
@@ -336,16 +341,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .info-list span{color:var(--ink-soft);font-size:0.9rem;}
 
 /* ============ FOOTER ============ */
-.site-footer{background:var(--ink);color:#C7CBC1;margin-top:80px;padding:56px 0 26px;}
+.site-footer{background:var(--ink);color:#B7C2D6;margin-top:80px;padding:56px 0 26px;}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:32px;}
 @media (max-width:800px){.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
 @media (max-width:420px){.footer-grid{grid-template-columns:minmax(0,1fr);}}
 .footer-col h5{color:#fff;font-family:var(--font-body);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px;}
 .footer-col ul{display:flex;flex-direction:column;gap:10px;}
-.footer-col button, .footer-col a{background:none;border:none;color:#C7CBC1;font-size:0.9rem;cursor:pointer;text-align:left;padding:0;text-decoration:none;}
+.footer-col button, .footer-col a{background:none;border:none;color:#B7C2D6;font-size:0.9rem;cursor:pointer;text-align:left;padding:0;text-decoration:none;}
 .footer-col button:hover, .footer-col a:hover{color:#fff;}
-.footer-bottom{border-top:1px solid #33372F;margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:0.78rem;color:#8B9083;}
-.footer-bottom .draft-tag{font-family:var(--font-mono);background:#2A2E26;padding:4px 10px;border-radius:6px;}
+.footer-bottom{border-top:1px solid #2C3B54;margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:0.78rem;color:#7C88A0;}
+.footer-bottom .draft-tag{font-family:var(--font-mono);background:#20304F;padding:4px 10px;border-radius:6px;}
 
 /* ============ LEGAL VIEW ============ */
 .legal-block{max-width:70ch;margin-bottom:48px;}
@@ -375,11 +380,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation" id="mainNav">
       <button data-nav="start">Start</button>
-      <button data-nav="verkehr">Verkehrsüberwachung</button>
+      <button data-nav="verkehr">Verkehr</button>
       <button data-nav="tempo">Geschwindigkeit</button>
       <button data-nav="ordnungsdienst">Ordnungsdienst</button>
-      <button data-nav="bussgeld">Bußgeldstelle</button>
-      <button data-nav="konflikt">Konfliktmanagement</button>
+      <button data-nav="gewerbe">Gewerbe</button>
+      <button data-nav="bussgeld">Bußgeld</button>
+      <button data-nav="konflikt">Konflikte</button>
       <button data-nav="kontakt">Kontakt</button>
     </nav>
     <button class="cta-header" data-nav="kontakt" data-focus="termin">Termin buchen</button>
@@ -396,7 +402,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <p class="eyebrow">Sicherheitsbehörde der Stadt Augsburg</p>
         <h1>Damit Augsburg für <em>alle</em> funktioniert</h1>
-        <p class="lead">Verkehr, Tempo, öffentlicher Raum und Nachbarschaftskonflikte: Fünf Teams sorgen im Schichtbetrieb dafür, dass sich in Augsburg alle sicher und fair behandelt fühlen.</p>
+        <p class="lead">Verkehr, Tempo, öffentlicher Raum, Gewerbe und Nachbarschaftskonflikte: Sechs Teams sorgen im Schichtbetrieb dafür, dass sich in Augsburg alle sicher und fair behandelt fühlen.</p>
         <div class="task-tiles">
           <button class="task-tile" data-nav="ordnungsdienst" data-focus="melden">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z" stroke-linejoin="round"/></svg>
@@ -420,7 +426,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       </div>
       <div class="hero-mark" aria-hidden="true">
         <svg viewBox="0 0 320 320" fill="none">
-          <path d="M160 14 L300 70 V160 C300 232 240 288 160 306 C80 288 20 232 20 160 V70 Z" fill="none" stroke="var(--stein-dark)" stroke-width="1.5"/>
+          <path d="M160 14 L300 70 V160 C300 232 240 288 160 306 C80 288 20 232 20 160 V70 Z" fill="none" stroke="var(--blau)" stroke-width="2.5"/>
           <path d="M160 40 L270 82 V158 C270 216 220 262 160 278 C100 262 50 216 50 158 V82 Z" fill="var(--rot-tint)"/>
           <g fill="var(--gruen)" opacity="0.92">
             <ellipse cx="160" cy="115" rx="30" ry="38"/>
@@ -441,14 +447,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="stat-item"><strong>90+</strong><span>Mitarbeitende im Schichtbetrieb</span></div>
       <div class="stat-item"><strong>2005</strong><span>Ordnungsdienst im Stadtgebiet aktiv</span></div>
       <div class="stat-item"><strong>2004</strong><span>Tempokontrollen an Schulen &amp; Kitas</span></div>
-      <div class="stat-item"><strong>5</strong><span>Fachbereiche, ein Amt</span></div>
+      <div class="stat-item"><strong>6</strong><span>Fachbereiche, ein Amt</span></div>
     </div>
   </div>
 
   <div class="wrap section">
     <div class="section-head">
       <p class="eyebrow gruen">Unsere Bereiche</p>
-      <h2>Fünf Teams, eine Aufgabe: geordnetes Miteinander</h2>
+      <h2>Sechs Teams, eine Aufgabe: geordnetes Miteinander</h2>
       <p>Jeder Bereich hat eigene Zuständigkeiten – und einen direkten Draht zu Ihnen.</p>
     </div>
     <div class="card-grid">
@@ -468,6 +474,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg></div>
         <h3>Ordnungsdienst</h3>
         <p>Saubere Plätze, sichere Parks – im gesamten Stadtgebiet unterwegs, Hand in Hand mit der Polizei.</p>
+        <span class="go">Mehr erfahren →</span>
+      </button>
+      <button class="service-card tone-blau" data-nav="gewerbe">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-5 7 5v11" stroke-linejoin="round"/><path d="M9 21v-6h6v6" /></svg></div>
+        <h3>Gewerbeaufsicht</h3>
+        <p>Gewerbeanmeldung, Gaststättenerlaubnis und Sondernutzung des öffentlichen Raums – aus einer Hand.</p>
         <span class="go">Mehr erfahren →</span>
       </button>
       <button class="service-card tone-rot" data-nav="bussgeld">
@@ -698,6 +710,72 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2.1z"/></svg><div>0821 324-4201<span>Mo–Fr</span></div></div>
         <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"/></svg><div>37 Mitarbeitende<span>im Streifendienst, stadtweit</span></div></div>
         <button class="btn btn-outline btn-block" data-nav="konflikt">Zum Konfliktmanagement</button>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-gewerbe" data-view="gewerbe">
+  <div class="wrap section">
+    <div class="breadcrumb"><button data-nav="start">Start</button> / <span>Gewerbeaufsicht</span></div>
+    <div class="dept-hero">
+      <p class="eyebrow" style="color:var(--blau);">Abteilung Gewerbe, Gaststätten, Sondernutzungen</p>
+      <h1>Gewerbeaufsicht</h1>
+      <p class="lead">Ob Neugründung, Straßencafé oder Stadtfest: Wer in Augsburg ein Gewerbe betreibt oder öffentlichen Raum nutzen möchte, braucht die passende Erlaubnis – wir sorgen für klare, schnelle Wege dorthin.</p>
+    </div>
+    <div class="dept-layout">
+      <div>
+        <div class="focus-list">
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--blau)" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-5 7 5v11" stroke-linejoin="round"/><path d="M9 21v-6h6v6"/></svg>
+            <div><strong>Gewerbeanmeldung</strong><span>Neu gegründet, umgezogen oder das Geschäft aufgegeben? Anmeldung, Ummeldung und Abmeldung laufen hier zusammen.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--blau)" stroke-width="1.8"><path d="M4 21V9l8-6 8 6v12" stroke-linejoin="round"/><path d="M9 21v-5a3 3 0 016 0v5"/></svg>
+            <div><strong>Gaststättenerlaubnis</strong><span>Für Restaurants, Bars und Cafés mit Alkoholausschank braucht es eine Erlaubnis nach dem Gaststättengesetz.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--blau)" stroke-width="1.8"><path d="M4 4h16v4H4zM4 12h10v8H4zM17 12h3v8h-3z" stroke-linejoin="round"/></svg>
+            <div><strong>Sondernutzung im öffentlichen Raum</strong><span>Außengastronomie, Warenauslagen oder Baustellen auf Gehwegen – öffentlicher Raum braucht eine Erlaubnis.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--blau)" stroke-width="1.8"><path d="M4 21l4-13h8l4 13" stroke-linejoin="round"/></svg>
+            <div><strong>Veranstaltungsgenehmigungen</strong><span>Von der Straßenfeier bis zum Stadtfest bündelt die Servicestelle Veranstaltungen alle nötigen Genehmigungen.</span></div>
+          </div>
+        </div>
+
+        <div class="widget-card">
+          <div class="widget-head">
+            <div class="icon-badge" style="background:var(--blau-tint);color:var(--blau);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z" stroke-linejoin="round"/></svg></div>
+            <div><h3>Antrag stellen</h3><p>Für Gewerbeanmeldung, Gaststätte, Sondernutzung oder Veranstaltung.</p></div>
+          </div>
+          <form class="report-form" data-success="success-gewerbe">
+            <div class="form-grid">
+              <div class="field"><label for="g-art">Art des Anliegens</label>
+                <select id="g-art" required>
+                  <option value="">Bitte wählen</option>
+                  <option>Gewerbeanmeldung</option>
+                  <option>Gaststättenerlaubnis</option>
+                  <option>Sondernutzung (z. B. Außengastronomie)</option>
+                  <option>Veranstaltungsgenehmigung</option>
+                </select>
+              </div>
+              <div class="field"><label for="g-datum">Gewünschter Zeitraum</label><input id="g-datum" type="date"></div>
+              <div class="field full"><label for="g-ort">Ort / Adresse</label><input id="g-ort" type="text" placeholder="Betriebsstätte oder Veranstaltungsort" required></div>
+              <div class="field full"><label for="g-text">Kurzbeschreibung</label><textarea id="g-text" placeholder="Was möchten Sie anmelden oder beantragen?"></textarea></div>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary" style="background:var(--blau);">Antrag einreichen</button></div>
+          </form>
+          <div class="success-box" id="success-gewerbe" style="background:var(--blau-tint);border-color:var(--blau);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--blau)" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong style="color:var(--blau-dark);">Antrag eingegangen</strong><p style="color:var(--blau-dark);">Vorgangsnummer <span class="vgnr" id="vgnr-gewerbe"></span> – die Gewerbeaufsicht prüft Ihren Antrag.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="side-card">
+        <h4>Kontakt Gewerbeaufsicht</h4>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/></svg><div>Grottenau 1<span>86150 Augsburg</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2.1z"/></svg><div>0821 324-4201<span>Mo–Fr</span></div></div>
+        <button class="btn btn-outline btn-block" data-nav="kontakt" data-focus="termin">Termin buchen</button>
       </aside>
     </div>
   </div>
@@ -964,6 +1042,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <li><button data-nav="verkehr">Verkehrsüberwachung</button></li>
           <li><button data-nav="tempo">Geschwindigkeit</button></li>
           <li><button data-nav="ordnungsdienst">Ordnungsdienst</button></li>
+          <li><button data-nav="gewerbe">Gewerbeaufsicht</button></li>
           <li><button data-nav="bussgeld">Bußgeldstelle</button></li>
           <li><button data-nav="konflikt">Konfliktmanagement</button></li>
         </ul>
