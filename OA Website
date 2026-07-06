@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordnungsamt Augsburg – Sicherheitsbehörde der Stadt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --rot:#9C2B3A;
+  --rot-dark:#7A1F2C;
+  --rot-tint:#F4E3E1;
+  --gruen:#2E5941;
+  --gruen-dark:#22422F;
+  --gruen-tint:#E1E9E0;
+  --gold:#B8963E;
+  --gold-tint:#F1E7D0;
+  --paper:#F6F7F4;
+  --paper-raised:#FFFFFF;
+  --ink:#1D211D;
+  --ink-soft:#54594F;
+  --ink-faint:#82877E;
+  --stein:#E7E5DC;
+  --stein-dark:#CFCCC0;
+  --shadow-sm:0 2px 8px rgba(29,33,29,0.06);
+  --shadow-md:0 12px 32px rgba(29,33,29,0.10);
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:22px;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --maxw:1240px;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+body{
+  margin:0;font-family:var(--font-body);color:var(--ink);background:var(--paper);
+  line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+button{font-family:inherit;}
+h1,h2,h3,h4,p,a,button,label,span,li{overflow-wrap:break-word;word-break:break-word;}
+ul{padding-left:0;list-style:none;margin:0;}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.15;letter-spacing:-0.01em;}
+p{margin:0;}
+input,select,textarea{font-family:inherit;font-size:1rem;}
+
+/* Focus visibility */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--gold);outline-offset:2px;border-radius:4px;
+}
+
+.skip-link{
+  position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:14px 22px;
+  border-radius:0 0 10px 0;z-index:300;text-decoration:none;font-weight:600;
+}
+.skip-link:focus{left:0;}
+
+.eyebrow{
+  font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.09em;text-transform:uppercase;
+  color:var(--rot);font-weight:600;display:flex;align-items:center;gap:8px;
+}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--gold);display:inline-block;}
+.eyebrow.gruen{color:var(--gruen);}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+/* ============ HEADER ============ */
+.site-header{
+  position:sticky;top:0;z-index:100;background:rgba(246,247,244,0.94);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--stein-dark);
+}
+.header-inner{
+  max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:20px;
+  padding:12px 24px;
+}
+.wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+.wordmark svg{width:34px;height:34px;flex-shrink:0;}
+.wordmark-text{font-family:var(--font-display);font-weight:700;font-size:1.08rem;color:var(--ink);line-height:1.1;}
+.wordmark-text span{display:block;font-family:var(--font-body);font-weight:500;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;}
+
+.main-nav{display:flex;gap:2px;flex:1;flex-wrap:wrap;justify-content:center;}
+.main-nav button{
+  background:none;border:none;padding:9px 13px;border-radius:8px;font-size:0.89rem;
+  color:var(--ink-soft);font-weight:500;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;
+}
+.main-nav button:hover{background:var(--stein);color:var(--ink);}
+.main-nav button.active{background:var(--ink);color:#fff;}
+
+.cta-header{
+  background:var(--rot);color:#fff;border:none;padding:10px 20px;border-radius:999px;
+  font-weight:600;font-size:0.9rem;cursor:pointer;white-space:nowrap;transition:background .15s,transform .15s;
+  flex-shrink:0;
+}
+.cta-header:hover{background:var(--rot-dark);transform:translateY(-1px);}
+
+.nav-toggle{display:none;background:none;border:1px solid var(--stein-dark);border-radius:8px;padding:8px 10px;cursor:pointer;}
+.nav-toggle svg{width:20px;height:20px;}
+
+@media (max-width:980px){
+  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper-raised);
+    flex-direction:column;padding:10px;border-bottom:1px solid var(--stein-dark);box-shadow:var(--shadow-md);
+    justify-content:flex-start;}
+  .main-nav.open{display:flex;}
+  .main-nav button{text-align:left;width:100%;}
+  .nav-toggle{display:block;}
+  .header-inner{flex-wrap:wrap;position:relative;}
+}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font-weight:600;border-radius:999px;
+  padding:13px 24px;cursor:pointer;border:none;font-size:0.95rem;transition:transform .15s,background .15s,box-shadow .15s;
+  text-decoration:none;
+}
+.btn-primary{background:var(--rot);color:#fff;}
+.btn-primary:hover{background:var(--rot-dark);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.btn-secondary{background:var(--ink);color:#fff;}
+.btn-secondary:hover{background:#000;transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--stein-dark);}
+.btn-outline:hover{border-color:var(--ink);background:var(--paper-raised);}
+.btn-block{width:100%;justify-content:center;}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none !important;}
+
+/* ============ VIEWS ============ */
+.view{display:none;}
+.view.active{display:block;animation:viewIn .4s ease;}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============ HERO ============ */
+.hero{padding:64px 0 40px;position:relative;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
+.hero h1{font-size:clamp(2.2rem,4.2vw,3.4rem);margin:14px 0 18px;font-weight:700;}
+.hero h1 em{font-style:normal;color:var(--rot);}
+.hero p.lead{font-size:1.14rem;color:var(--ink-soft);max-width:52ch;margin-bottom:0;}
+.hero-mark{justify-self:center;}
+.hero-mark svg{width:min(320px,90%);height:auto;}
+
+.task-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px;}
+.task-tile{
+  background:var(--paper-raised);border:1px solid var(--stein-dark);border-radius:var(--radius-md);
+  padding:20px;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;
+  display:flex;flex-direction:column;gap:10px;
+}
+.task-tile:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--rot);}
+.task-tile svg{width:26px;height:26px;color:var(--rot);}
+.task-tile strong{font-size:1.02rem;}
+.task-tile span{color:var(--ink-soft);font-size:0.87rem;}
+.task-tile .arrow{margin-top:auto;font-family:var(--font-mono);font-size:0.8rem;color:var(--gruen);font-weight:600;}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-mark{display:none;}
+  .task-tiles{grid-template-columns:1fr;}
+}
+
+/* ============ STAT STRIP ============ */
+.stat-strip{border-top:1px solid var(--stein-dark);border-bottom:1px solid var(--stein-dark);padding:26px 0;margin-top:44px;}
+.stat-row{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;}
+.stat-item{display:flex;flex-direction:column;gap:2px;}
+.stat-item strong{font-family:var(--font-display);font-size:1.5rem;color:var(--ink);}
+.stat-item span{font-size:0.82rem;color:var(--ink-faint);}
+
+/* ============ SECTION HEADERS ============ */
+.section{padding:56px 0;}
+.section-head{max-width:62ch;margin-bottom:36px;}
+.section-head h2{font-size:clamp(1.7rem,2.8vw,2.3rem);margin-top:12px;}
+.section-head p{color:var(--ink-soft);margin-top:12px;font-size:1.03rem;}
+
+/* ============ SERVICE CARDS (home) ============ */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+.service-card{
+  background:var(--paper-raised);border:1px solid var(--stein-dark);border-radius:var(--radius-md);
+  padding:26px 22px;display:flex;flex-direction:column;gap:14px;cursor:pointer;text-align:left;
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+}
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+.service-card .icon-badge{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;}
+.service-card .icon-badge svg{width:22px;height:22px;}
+.service-card h3{font-size:1.12rem;font-weight:700;}
+.service-card p{color:var(--ink-soft);font-size:0.91rem;flex:1;}
+.service-card .go{font-family:var(--font-mono);font-size:0.78rem;font-weight:600;color:var(--ink-faint);}
+.service-card:hover .go{color:var(--rot);}
+
+.tone-rot .icon-badge{background:var(--rot-tint);color:var(--rot);}
+.tone-rot:hover{border-color:var(--rot);}
+.tone-gruen .icon-badge{background:var(--gruen-tint);color:var(--gruen);}
+.tone-gruen:hover{border-color:var(--gruen);}
+.tone-gold .icon-badge{background:var(--gold-tint);color:var(--gold);}
+.tone-gold:hover{border-color:var(--gold);}
+
+/* ============ CONTACT STRIP (home) ============ */
+.contact-strip{
+  background:var(--ink);color:#fff;border-radius:var(--radius-lg);padding:40px;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;
+}
+.contact-strip h2{color:#fff;font-size:1.7rem;}
+.contact-strip p{color:#C7CBC1;margin-top:10px;}
+.contact-strip .details{display:flex;flex-direction:column;gap:10px;font-size:0.94rem;}
+.contact-strip .details div{display:flex;gap:10px;align-items:flex-start;}
+.contact-strip .details svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--gold);}
+@media (max-width:800px){.contact-strip{grid-template-columns:1fr;padding:28px;}}
+
+/* ============ DEPT PAGE LAYOUT ============ */
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--ink-faint);margin-bottom:20px;}
+.breadcrumb button{background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:0.85rem;text-decoration:underline;padding:0;}
+.dept-hero{padding:12px 0 8px;}
+.dept-hero h1{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-top:12px;max-width:22ch;}
+.dept-hero p.lead{color:var(--ink-soft);font-size:1.06rem;max-width:60ch;margin-top:14px;}
+
+.dept-layout{display:grid;grid-template-columns:1fr 320px;gap:40px;margin-top:36px;align-items:start;}
+@media (max-width:900px){.dept-layout{grid-template-columns:1fr;}}
+
+.focus-list{display:flex;flex-direction:column;gap:14px;margin-top:8px;}
+.focus-item{display:flex;gap:14px;padding:16px;background:var(--paper-raised);border:1px solid var(--stein-dark);border-radius:var(--radius-md);}
+.focus-item svg{width:20px;height:20px;flex-shrink:0;margin-top:2px;}
+.focus-item strong{display:block;font-size:0.98rem;margin-bottom:3px;}
+.focus-item span{color:var(--ink-soft);font-size:0.89rem;}
+
+.side-card{
+  background:var(--paper-raised);border:1px solid var(--stein-dark);border-radius:var(--radius-md);
+  padding:22px;position:sticky;top:90px;
+}
+.side-card h4{font-size:0.95rem;margin-bottom:14px;}
+.side-card .row{display:flex;gap:10px;font-size:0.88rem;margin-bottom:12px;align-items:flex-start;}
+.side-card .row svg{width:16px;height:16px;margin-top:2px;color:var(--rot);flex-shrink:0;}
+.side-card .row div span{display:block;color:var(--ink-faint);font-size:0.78rem;}
+
+.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px;}
+@media (max-width:700px){.pillar-grid{grid-template-columns:1fr;}}
+.pillar{background:var(--paper-raised);border:1px solid var(--stein-dark);border-radius:var(--radius-md);padding:20px;}
+.pillar svg{width:24px;height:24px;color:var(--gruen);margin-bottom:10px;}
+.pillar h4{font-size:1rem;margin-bottom:6px;}
+.pillar p{font-size:0.89rem;color:var(--ink-soft);}
+
+.divider-gold{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:44px 0 0;}
+
+/* ============ FORMS / WIDGETS ============ */
+.widget-card{
+  background:var(--paper-raised);border:1px solid var(--stein-dark);border-radius:var(--radius-lg);
+  padding:32px;margin-top:20px;
+}
+.widget-head{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.widget-head .icon-badge{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--gruen-tint);color:var(--gruen);flex-shrink:0;}
+.widget-head .icon-badge svg{width:19px;height:19px;}
+.widget-head h3{font-size:1.15rem;}
+.widget-head p{font-size:0.85rem;color:var(--ink-faint);margin-top:2px;}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.form-grid .full{grid-column:1 / -1;}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr;}}
+
+.field label{display:block;font-size:0.85rem;font-weight:600;margin-bottom:7px;}
+.field .hint{display:block;font-weight:400;color:var(--ink-faint);font-size:0.78rem;margin-top:4px;}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;border:1.5px solid var(--stein-dark);border-radius:var(--radius-sm);
+  background:var(--paper);color:var(--ink);transition:border-color .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gruen);outline:none;}
+.field textarea{resize:vertical;min-height:90px;}
+.field.mono input{font-family:var(--font-mono);}
+
+.file-drop{
+  border:1.5px dashed var(--stein-dark);border-radius:var(--radius-sm);padding:16px;text-align:center;
+  color:var(--ink-faint);font-size:0.85rem;cursor:pointer;background:var(--paper);
+}
+.file-drop:hover{border-color:var(--gruen);}
+
+.form-actions{display:flex;gap:12px;margin-top:22px;align-items:center;}
+
+.success-box{
+  background:var(--gruen-tint);border:1px solid var(--gruen);border-radius:var(--radius-md);
+  padding:22px;display:none;gap:14px;align-items:flex-start;
+}
+.success-box.show{display:flex;animation:viewIn .35s ease;}
+.success-box svg{width:24px;height:24px;color:var(--gruen);flex-shrink:0;margin-top:2px;}
+.success-box strong{display:block;margin-bottom:4px;}
+.success-box .vgnr{font-family:var(--font-mono);background:#fff;padding:2px 8px;border-radius:5px;font-size:0.85rem;border:1px solid var(--gruen);}
+.success-box p{font-size:0.9rem;color:var(--gruen-dark);}
+
+/* ============ FAQ ACCORDION ============ */
+.faq-item{border-bottom:1px solid var(--stein-dark);}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;font-size:0.98rem;}
+.faq-q svg{width:18px;height:18px;flex-shrink:0;transition:transform .2s;color:var(--ink-faint);}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;color:var(--ink-soft);font-size:0.92rem;}
+.faq-item.open .faq-a{max-height:240px;}
+.faq-a-inner{padding-bottom:18px;}
+
+/* ============ BUSSGELD CHECKER ============ */
+.status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:0.8rem;font-weight:600;}
+.status-offen{background:var(--gold-tint);color:#7A5D1E;}
+.status-bezahlt{background:var(--gruen-tint);color:var(--gruen-dark);}
+.result-card{background:var(--paper);border:1px solid var(--stein-dark);border-radius:var(--radius-md);padding:24px;margin-top:20px;display:none;}
+.result-card.show{display:block;animation:viewIn .3s ease;}
+.result-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--stein);font-size:0.92rem;}
+.result-row:last-of-type{border-bottom:none;}
+.result-row span:first-child{color:var(--ink-faint);}
+.result-row span:last-child{font-family:var(--font-mono);font-weight:600;}
+.demo-tag{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;background:var(--stein);color:var(--ink-soft);padding:3px 9px;border-radius:999px;}
+
+/* ============ TERMINBUCHUNG ============ */
+.step-row{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+.step-pill{font-family:var(--font-mono);font-size:0.78rem;padding:5px 12px;border-radius:999px;background:var(--stein);color:var(--ink-faint);font-weight:600;}
+.step-pill.active{background:var(--ink);color:#fff;}
+.date-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;}
+.date-chip{border:1.5px solid var(--stein-dark);border-radius:10px;padding:10px 6px;text-align:center;background:var(--paper-raised);cursor:pointer;font-size:0.82rem;transition:all .15s;}
+.date-chip strong{display:block;font-size:1.1rem;font-family:var(--font-display);}
+.date-chip:hover{border-color:var(--gruen);}
+.date-chip.selected{background:var(--ink);color:#fff;border-color:var(--ink);}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:10px;}
+.slot-chip{border:1.5px solid var(--stein-dark);border-radius:8px;padding:9px;text-align:center;background:var(--paper-raised);cursor:pointer;font-size:0.85rem;font-family:var(--font-mono);transition:all .15s;}
+.slot-chip:hover:not(:disabled){border-color:var(--gruen);}
+.slot-chip.selected{background:var(--gruen);color:#fff;border-color:var(--gruen);}
+.slot-chip:disabled{opacity:0.35;cursor:not-allowed;text-decoration:line-through;}
+
+/* ============ MAP / KONTAKT ============ */
+.kontakt-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:10px;}
+@media (max-width:860px){.kontakt-grid{grid-template-columns:1fr;}}
+.map-frame{border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--stein-dark);height:320px;}
+.map-frame iframe{width:100%;height:100%;border:0;}
+.info-list{display:flex;flex-direction:column;gap:18px;margin-top:18px;}
+.info-list .row{display:flex;gap:14px;align-items:flex-start;}
+.info-list svg{width:20px;height:20px;color:var(--rot);flex-shrink:0;margin-top:2px;}
+.info-list strong{display:block;font-size:0.95rem;}
+.info-list span{color:var(--ink-soft);font-size:0.9rem;}
+
+/* ============ FOOTER ============ */
+.site-footer{background:var(--ink);color:#C7CBC1;margin-top:80px;padding:56px 0 26px;}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:32px;}
+@media (max-width:800px){.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
+@media (max-width:420px){.footer-grid{grid-template-columns:minmax(0,1fr);}}
+.footer-col h5{color:#fff;font-family:var(--font-body);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px;}
+.footer-col ul{display:flex;flex-direction:column;gap:10px;}
+.footer-col button, .footer-col a{background:none;border:none;color:#C7CBC1;font-size:0.9rem;cursor:pointer;text-align:left;padding:0;text-decoration:none;}
+.footer-col button:hover, .footer-col a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid #33372F;margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:0.78rem;color:#8B9083;}
+.footer-bottom .draft-tag{font-family:var(--font-mono);background:#2A2E26;padding:4px 10px;border-radius:6px;}
+
+/* ============ LEGAL VIEW ============ */
+.legal-block{max-width:70ch;margin-bottom:48px;}
+.legal-block h2{margin-bottom:14px;font-size:1.5rem;}
+.legal-block p{color:var(--ink-soft);margin-bottom:10px;}
+.placeholder-note{background:var(--gold-tint);border:1px solid var(--gold);border-radius:var(--radius-sm);padding:14px 18px;font-size:0.87rem;color:#6B5326;margin-top:16px;}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Direkt zum Hauptinhalt springen</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="wordmark" data-nav="start">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M22 2 L40 10 V22 C40 32 32 39 22 42 C12 39 4 32 4 22 V10 Z" fill="var(--rot)"/>
+        <path d="M22 2 L40 10 V22 C40 32 32 39 22 42 Z" fill="#fff" opacity="0.88"/>
+        <g fill="var(--gruen)">
+          <ellipse cx="22" cy="17" rx="4.2" ry="5.4"/>
+          <ellipse cx="16.5" cy="22" rx="4.2" ry="5.4"/>
+          <ellipse cx="27.5" cy="22" rx="4.2" ry="5.4"/>
+          <ellipse cx="22" cy="27" rx="4.2" ry="5.4"/>
+        </g>
+        <rect x="19.5" y="9" width="5" height="3" rx="1" fill="var(--gold)"/>
+      </svg>
+      <span class="wordmark-text">Ordnungsamt<span>Stadt Augsburg</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Hauptnavigation" id="mainNav">
+      <button data-nav="start">Start</button>
+      <button data-nav="verkehr">Verkehrsüberwachung</button>
+      <button data-nav="tempo">Geschwindigkeit</button>
+      <button data-nav="ordnungsdienst">Ordnungsdienst</button>
+      <button data-nav="bussgeld">Bußgeldstelle</button>
+      <button data-nav="konflikt">Konfliktmanagement</button>
+      <button data-nav="kontakt">Kontakt</button>
+    </nav>
+    <button class="cta-header" data-nav="kontakt" data-focus="termin">Termin buchen</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="view active" id="view-start" data-view="start">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Sicherheitsbehörde der Stadt Augsburg</p>
+        <h1>Damit Augsburg für <em>alle</em> funktioniert</h1>
+        <p class="lead">Verkehr, Tempo, öffentlicher Raum und Nachbarschaftskonflikte: Fünf Teams sorgen im Schichtbetrieb dafür, dass sich in Augsburg alle sicher und fair behandelt fühlen.</p>
+        <div class="task-tiles">
+          <button class="task-tile" data-nav="ordnungsdienst" data-focus="melden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z" stroke-linejoin="round"/></svg>
+            <strong>Etwas melden</strong>
+            <span>Falschparker, Ruhestörung oder Vermüllung direkt online melden.</span>
+            <span class="arrow">→ Meldung starten</span>
+          </button>
+          <button class="task-tile" data-nav="kontakt" data-focus="termin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>
+            <strong>Termin buchen</strong>
+            <span>Online-Termin für Ihr Anliegen reservieren, ganz ohne Warten vor Ort.</span>
+            <span class="arrow">→ Termin wählen</span>
+          </button>
+          <button class="task-tile" data-nav="bussgeld">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M9 12h6M9 16h6" stroke-linecap="round"/></svg>
+            <strong>Bußgeld prüfen</strong>
+            <span>Vorgang zu Ihrem Bescheid einsehen, Frist und Status abrufen.</span>
+            <span class="arrow">→ Vorgang prüfen</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <svg viewBox="0 0 320 320" fill="none">
+          <path d="M160 14 L300 70 V160 C300 232 240 288 160 306 C80 288 20 232 20 160 V70 Z" fill="none" stroke="var(--stein-dark)" stroke-width="1.5"/>
+          <path d="M160 40 L270 82 V158 C270 216 220 262 160 278 C100 262 50 216 50 158 V82 Z" fill="var(--rot-tint)"/>
+          <g fill="var(--gruen)" opacity="0.92">
+            <ellipse cx="160" cy="115" rx="30" ry="38"/>
+            <ellipse cx="122" cy="150" rx="30" ry="38"/>
+            <ellipse cx="198" cy="150" rx="30" ry="38"/>
+            <ellipse cx="140" cy="192" rx="30" ry="38"/>
+            <ellipse cx="180" cy="192" rx="30" ry="38"/>
+            <ellipse cx="160" cy="230" rx="26" ry="32"/>
+          </g>
+          <rect x="145" y="58" width="30" height="16" rx="4" fill="var(--gold)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap stat-strip">
+    <div class="stat-row">
+      <div class="stat-item"><strong>90+</strong><span>Mitarbeitende im Schichtbetrieb</span></div>
+      <div class="stat-item"><strong>2005</strong><span>Ordnungsdienst im Stadtgebiet aktiv</span></div>
+      <div class="stat-item"><strong>2004</strong><span>Tempokontrollen an Schulen &amp; Kitas</span></div>
+      <div class="stat-item"><strong>5</strong><span>Fachbereiche, ein Amt</span></div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <p class="eyebrow gruen">Unsere Bereiche</p>
+      <h2>Fünf Teams, eine Aufgabe: geordnetes Miteinander</h2>
+      <p>Jeder Bereich hat eigene Zuständigkeiten – und einen direkten Draht zu Ihnen.</p>
+    </div>
+    <div class="card-grid">
+      <button class="service-card tone-rot" data-nav="verkehr">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="8" width="14" height="9" rx="2"/><path d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2M9 17v2M15 17v2" stroke-linecap="round"/></svg></div>
+        <h3>Verkehrsüberwachung</h3>
+        <p>Ruhender Verkehr, Behindertenparkplätze und freie Rettungswege – für faires Parken in Augsburg.</p>
+        <span class="go">Mehr erfahren →</span>
+      </button>
+      <button class="service-card tone-rot" data-nav="tempo">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4M8 12a4 4 0 018 0" stroke-linecap="round"/></svg></div>
+        <h3>Geschwindigkeitsüberwachung</h3>
+        <p>Tempo 30 vor Schulen und Kitas, Kontrollen an Unfallschwerpunkten – seit 2004.</p>
+        <span class="go">Mehr erfahren →</span>
+      </button>
+      <button class="service-card tone-gruen" data-nav="ordnungsdienst">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg></div>
+        <h3>Ordnungsdienst</h3>
+        <p>Saubere Plätze, sichere Parks – im gesamten Stadtgebiet unterwegs, Hand in Hand mit der Polizei.</p>
+        <span class="go">Mehr erfahren →</span>
+      </button>
+      <button class="service-card tone-rot" data-nav="bussgeld">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M9 12h6M9 16h6" stroke-linecap="round"/></svg></div>
+        <h3>Bußgeldstelle</h3>
+        <p>Bescheide, Fristen und Einspruch: Ordnungswidrigkeiten transparent und nachvollziehbar klären.</p>
+        <span class="go">Mehr erfahren →</span>
+      </button>
+      <button class="service-card tone-gold" data-nav="konflikt">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12H5a2 2 0 00-2 2v5M15 12h4a2 2 0 012 2v5" stroke-linecap="round"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="7" r="3"/></svg></div>
+        <h3>Konfliktmanagement</h3>
+        <p>Streit um Lärm, Plätze oder Nachbarschaft? Wir vermitteln, bevor aus einem Ärgernis ein Fall wird.</p>
+        <span class="go">Mehr erfahren →</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:64px;">
+    <div class="contact-strip">
+      <div>
+        <p class="eyebrow" style="color:var(--gold);">Direkt vor Ort</p>
+        <h2>Grottenau 1, mitten in der Augsburger Innenstadt</h2>
+        <p>Persönlich, telefonisch oder online – wählen Sie den Weg, der zu Ihnen passt.</p>
+        <div style="margin-top:20px;"><button class="btn btn-primary" data-nav="kontakt">Alle Kontaktwege ansehen</button></div>
+      </div>
+      <div class="details">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Grottenau 1, 86150 Augsburg</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2.1z"/></svg> 0821 324-4201 · Fax -9233</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6" stroke-linecap="round"/></svg> ordnungsamt@augsburg.de</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg> Mo–Mi 7:30–16:30 · Do bis 17:30 · Fr bis 12:00</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-verkehr" data-view="verkehr">
+  <div class="wrap section">
+    <div class="breadcrumb"><button data-nav="start">Start</button> / <span>Verkehrsüberwachung</span></div>
+    <div class="dept-hero">
+      <p class="eyebrow">Abteilung Verkehrsüberwachungs- und Ordnungsdienst</p>
+      <h1>Verkehrsüberwachung &amp; Parkraum</h1>
+      <p class="lead">Ob Behindertenparkplatz, Radweg oder Feuerwehrzufahrt: Wir sorgen dafür, dass der ruhende Verkehr in Augsburg fair und sicher bleibt – im Schichtbetrieb, stadtweit.</p>
+    </div>
+    <div class="dept-layout">
+      <div>
+        <div class="focus-list">
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6" stroke-linecap="round"/></svg>
+            <div><strong>Behindertenparkplätze</strong><span>Regelmäßige Kontrolle, damit reservierte Plätze auch wirklich verfügbar bleiben.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><path d="M4 18h16M4 12h16M4 6h16" stroke-linecap="round"/></svg>
+            <div><strong>Gehwege &amp; Radwege</strong><span>Freihalten von Wegen, die zugeparkt oft für Fußgänger und Radfahrende gefährlich werden.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><path d="M3 12h4l3-8 4 16 3-8h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Feuerwehrzufahrten</strong><span>Freie Zufahrt im Ernstfall hat Vorrang – auch das kontrollieren wir konsequent.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke-linecap="round"/></svg>
+            <div><strong>Anwohner- &amp; Kurzzeitparken</strong><span>Damit Parkraum in dicht bebauten Vierteln gerecht verteilt bleibt.</span></div>
+          </div>
+        </div>
+      </div>
+      <aside class="side-card">
+        <h4>Kontakt Verkehrsüberwachung</h4>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/></svg><div>Grottenau 1<span>86150 Augsburg</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2.1z"/></svg><div>0821 324-4201<span>Mo–Fr</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg><div>Öffnungszeiten<span>Mo–Mi 7:30–16:30, Do bis 17:30, Fr bis 12:00</span></div></div>
+        <button class="btn btn-outline btn-block" data-nav="kontakt" data-focus="termin">Termin buchen</button>
+      </aside>
+    </div>
+
+    <div class="widget-card" id="melden-verkehr">
+      <div class="widget-head">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z" stroke-linejoin="round"/></svg></div>
+        <div><h3>Parkverstoß melden</h3><p>Ihre Meldung geht direkt an die zuständige Streife.</p></div>
+      </div>
+      <form class="report-form" data-success="success-verkehr">
+        <div class="form-grid">
+          <div class="field"><label for="v-art">Art des Verstoßes</label>
+            <select id="v-art" required>
+              <option value="">Bitte wählen</option>
+              <option>Behindertenparkplatz zugeparkt</option>
+              <option>Gehweg / Radweg zugeparkt</option>
+              <option>Feuerwehrzufahrt blockiert</option>
+              <option>Falschparken in Kurzzeitzone</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+          <div class="field"><label for="v-ort">Standort</label><input id="v-ort" type="text" placeholder="Straße, Hausnummer oder Kreuzung" required></div>
+          <div class="field mono"><label for="v-kfz">Kennzeichen <span class="hint">(falls bekannt, optional)</span></label><input id="v-kfz" type="text" placeholder="A-XX 1234"></div>
+          <div class="field"><label for="v-zeit">Zeitpunkt</label><input id="v-zeit" type="datetime-local"></div>
+          <div class="field full"><label for="v-text">Beschreibung</label><textarea id="v-text" placeholder="Was genau beobachten Sie?"></textarea></div>
+          <div class="field full"><label>Foto <span class="hint">(optional, hilft bei der Einordnung)</span></label>
+            <div class="file-drop">Datei hierher ziehen oder klicken zum Auswählen</div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Meldung absenden</button>
+          <span style="font-size:0.82rem;color:var(--ink-faint);">Anonyme Meldung möglich</span>
+        </div>
+      </form>
+      <div class="success-box" id="success-verkehr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>Meldung eingegangen</strong><p>Vorgangsnummer <span class="vgnr" id="vgnr-verkehr"></span> – eine Streife wird informiert.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-tempo" data-view="tempo">
+  <div class="wrap section">
+    <div class="breadcrumb"><button data-nav="start">Start</button> / <span>Geschwindigkeitsüberwachung</span></div>
+    <div class="dept-hero">
+      <p class="eyebrow">Abteilung Verkehrsüberwachungs- und Ordnungsdienst</p>
+      <h1>Geschwindigkeitsüberwachung</h1>
+      <p class="lead">Seit 2004 kontrollieren wir Tempo dort, wo es zählt: vor Schulen, an Unfallschwerpunkten und in Tempo-30-Zonen. Das Ziel ist nicht die Kasse, sondern weniger Unfälle.</p>
+    </div>
+    <div class="dept-layout">
+      <div>
+        <div class="focus-list">
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><path d="M12 3L2 21h20L12 3z" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke-linecap="round"/></svg>
+            <div><strong>Schulen &amp; Kindergärten</strong><span>Tempo 30 dort, wo Kinder unterwegs sind – mit erhöhter Kontrolldichte in den Bring- und Abholzeiten.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><path d="M12 2v20M2 12h20" stroke-linecap="round"/></svg>
+            <div><strong>Unfallschwerpunkte</strong><span>Stellen mit erhöhtem Unfallgeschehen werden gezielt und wiederkehrend kontrolliert.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg>
+            <div><strong>Tempo-30-Zonen</strong><span>In Wohngebieten, damit Straßen auch zum Spielen und Verweilen da sein können.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><path d="M3 21h18M5 21V9l7-6 7 6v12" stroke-linejoin="round"/></svg>
+            <div><strong>Baustellenbereiche</strong><span>Wo sich Verkehrsführung ändert, ist überhöhte Geschwindigkeit besonders riskant.</span></div>
+          </div>
+        </div>
+
+        <div class="divider-gold"></div>
+        <div class="section-head" style="margin-top:36px;margin-bottom:8px;">
+          <p class="eyebrow">Häufige Fragen</p>
+          <h2 style="font-size:1.5rem;">Rund um den Blitzer</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q">Ich wurde geblitzt – was passiert jetzt? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+            <div class="faq-a"><div class="faq-a-inner">Sie erhalten einen Anhörungsbogen oder direkt einen Bußgeldbescheid per Post – abhängig davon, wer zur Tatzeit als Fahrer:in erkennbar war. Den Status Ihres Vorgangs sehen Sie in der Bußgeldstelle.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Wie lege ich Einspruch ein? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+            <div class="faq-a"><div class="faq-a-inner">Einspruch ist innerhalb von zwei Wochen ab Zustellung schriftlich möglich. Details und den passenden Weg finden Sie im Bereich Bußgeldstelle.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Wo genau wird kontrolliert? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+            <div class="faq-a"><div class="faq-a-inner">Konkrete Standorte und Zeiten geben wir aus Wirksamkeitsgründen nicht bekannt. Kontrolliert wird dort, wo es laut Unfallstatistik und Meldelage am nötigsten ist – Schwerpunkt sind Schulwege und Unfallhäufungsstellen.</div></div>
+          </div>
+        </div>
+      </div>
+      <aside class="side-card">
+        <h4>Kontakt Geschwindigkeitsüberwachung</h4>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/></svg><div>Grottenau 1<span>86150 Augsburg</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2.1z"/></svg><div>0821 324-4201<span>Mo–Fr</span></div></div>
+        <button class="btn btn-outline btn-block" data-nav="bussgeld">Zur Bußgeldstelle</button>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-ordnungsdienst" data-view="ordnungsdienst">
+  <div class="wrap section">
+    <div class="breadcrumb"><button data-nav="start">Start</button> / <span>Ordnungsdienst</span></div>
+    <div class="dept-hero">
+      <p class="eyebrow gruen">Kommunaler Ordnungsdienst seit 2005</p>
+      <h1>Ordnungsdienst</h1>
+      <p class="lead">Auf Plätzen, in Parks und entlang der Ufer sorgt unser Team im Streifendienst für Sauberkeit, Sicherheit und ein gutes Miteinander – eng abgestimmt mit der Polizei.</p>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21l4-13h8l4 13" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" stroke-linecap="round"/></svg>
+        <h4>Sauberkeit</h4>
+        <p>Vermüllte Grünflächen, wilde Müllablagerung und Graffiti – wir melden, dokumentieren und stoßen die Beseitigung an.</p>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg>
+        <h4>Sicherheit</h4>
+        <p>Präsenz zeigen an belebten Plätzen, bei Heimspielen oder auf dem Christkindlesmarkt – als sichtbarer Ansprechpartner vor Ort.</p>
+      </div>
+      <div class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12H5a2 2 0 00-2 2v5M15 12h4a2 2 0 012 2v5" stroke-linecap="round"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="7" r="3"/></svg>
+        <h4>Miteinander</h4>
+        <p>Bei Nutzungskonflikten in Parks oder auf Plätzen vermitteln wir, bevor eine Situation eskaliert.</p>
+      </div>
+    </div>
+
+    <div class="dept-layout" style="margin-top:8px;">
+      <div>
+        <div class="widget-card" style="margin-top:28px;">
+          <div class="widget-head">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z" stroke-linejoin="round"/></svg></div>
+            <div><h3>Problem im öffentlichen Raum melden</h3><p>Für Plätze, Parks und Grünflächen im Stadtgebiet.</p></div>
+          </div>
+          <form class="report-form" data-success="success-ordnung">
+            <div class="form-grid">
+              <div class="field"><label for="o-art">Worum geht es?</label>
+                <select id="o-art" required>
+                  <option value="">Bitte wählen</option>
+                  <option>Vermüllung / wilde Müllablagerung</option>
+                  <option>Ruhestörung</option>
+                  <option>Graffiti / Sachbeschädigung</option>
+                  <option>Verstoß gegen Alkoholverbot</option>
+                  <option>Sonstiges</option>
+                </select>
+              </div>
+              <div class="field"><label for="o-ort">Ort</label><input id="o-ort" type="text" placeholder="Platz, Park oder Straße" required></div>
+              <div class="field full"><label for="o-text">Beschreibung</label><textarea id="o-text" placeholder="Kurz schildern, was los ist"></textarea></div>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary">Meldung absenden</button></div>
+          </form>
+          <div class="success-box" id="success-ordnung">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Meldung eingegangen</strong><p>Vorgangsnummer <span class="vgnr" id="vgnr-ordnung"></span> – der Ordnungsdienst wird informiert.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="side-card">
+        <h4>Kontakt Ordnungsdienst</h4>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/></svg><div>Grottenau 1<span>86150 Augsburg</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2.1z"/></svg><div>0821 324-4201<span>Mo–Fr</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"/></svg><div>37 Mitarbeitende<span>im Streifendienst, stadtweit</span></div></div>
+        <button class="btn btn-outline btn-block" data-nav="konflikt">Zum Konfliktmanagement</button>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-bussgeld" data-view="bussgeld">
+  <div class="wrap section">
+    <div class="breadcrumb"><button data-nav="start">Start</button> / <span>Bußgeldstelle</span></div>
+    <div class="dept-hero">
+      <p class="eyebrow">Ordnungswidrigkeitenverfahren</p>
+      <h1>Bußgeldstelle</h1>
+      <p class="lead">Hier bearbeiten wir Anhörungen, Bußgeldbescheide und Einsprüche zu Verkehrsordnungswidrigkeiten – nachvollziehbar und mit klaren Fristen.</p>
+    </div>
+    <div class="dept-layout">
+      <div>
+        <div class="focus-list">
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg>
+            <div><strong>Anhörungsbogen</strong><span>Vor dem eigentlichen Bescheid fragen wir oft schriftlich nach, wer zur Tatzeit gefahren ist.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>
+            <div><strong>Bescheid &amp; Frist</strong><span>Der Bescheid nennt Betrag und Zahlungsfrist – in der Regel zwei Wochen ab Zustellung.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9"/></svg>
+            <div><strong>Einspruch</strong><span>Schriftlich, innerhalb von zwei Wochen ab Zustellung, mit kurzer Begründung.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--rot)" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18" /></svg>
+            <div><strong>Ratenzahlung</strong><span>Bei nachgewiesener finanzieller Härte ist eine Ratenzahlung auf Antrag möglich.</span></div>
+          </div>
+        </div>
+      </div>
+      <aside class="side-card">
+        <h4>Kontakt Bußgeldstelle</h4>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6" stroke-linecap="round"/></svg><div>Nur per Kontaktformular<span>keine Anfragen per E-Mail</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2.1z"/></svg><div>0821 324-4201<span>Mo–Fr, siehe Öffnungszeiten</span></div></div>
+        <button class="btn btn-outline btn-block" data-nav="kontakt">Kontaktformular öffnen</button>
+      </aside>
+    </div>
+
+    <div class="widget-card">
+      <div class="widget-head">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M9 12h6M9 16h6" stroke-linecap="round"/></svg></div>
+        <div><h3>Vorgang prüfen</h3><p>Aktenzeichen aus Ihrem Anhörungsbogen oder Bescheid eingeben.</p></div>
+      </div>
+      <form class="form-grid" id="form-bussgeld" onsubmit="return false;">
+        <div class="field mono"><label for="b-az">Aktenzeichen</label><input id="b-az" type="text" placeholder="z. B. OWI-2026-104822" required></div>
+        <div class="field"><label for="b-name">Nachname</label><input id="b-name" type="text" placeholder="Wie im Bescheid angegeben" required></div>
+        <div class="field full" style="margin-top:4px;"><button type="submit" class="btn btn-secondary" id="btn-check-bussgeld">Status prüfen</button></div>
+      </form>
+
+      <div class="result-card" id="result-bussgeld">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="status-badge status-offen" id="status-badge-bussgeld">Offen</span>
+          <span class="demo-tag">Prototyp · Demodaten</span>
+        </div>
+        <div class="result-row"><span>Aktenzeichen</span><span id="res-az">–</span></div>
+        <div class="result-row"><span>Verstoß</span><span id="res-art">–</span></div>
+        <div class="result-row"><span>Betrag</span><span id="res-betrag">–</span></div>
+        <div class="result-row"><span>Zahlungsfrist</span><span id="res-frist">–</span></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btn-pay">Jetzt bezahlen</button>
+          <button class="btn btn-outline" id="btn-einspruch">Einspruch einlegen</button>
+        </div>
+
+        <div id="pay-form-wrap" style="display:none;margin-top:24px;padding-top:22px;border-top:1px solid var(--stein-dark);">
+          <div class="field" style="margin-bottom:14px;"><label for="pay-art">Zahlungsart</label>
+            <select id="pay-art"><option>SEPA-Lastschrift</option><option>Überweisung</option><option>Kreditkarte</option></select>
+          </div>
+          <div class="form-grid">
+            <div class="field mono full"><label for="pay-iban">IBAN</label><input id="pay-iban" type="text" placeholder="DE00 0000 0000 0000 0000 00"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-primary" id="btn-pay-confirm">Zahlung bestätigen</button><span class="demo-tag">Es werden keine echten Zahlungsdaten verarbeitet</span></div>
+        </div>
+      </div>
+
+      <div class="success-box" id="success-bussgeld">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong id="success-bussgeld-title">Zahlung erfasst</strong><p id="success-bussgeld-text">Vielen Dank – der Vorgang wird aktualisiert.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-konflikt" data-view="konflikt">
+  <div class="wrap section">
+    <div class="breadcrumb"><button data-nav="start">Start</button> / <span>Konfliktmanagement</span></div>
+    <div class="dept-hero">
+      <p class="eyebrow gruen">Streitschlichtung im öffentlichen Raum</p>
+      <h1>Konfliktmanagement</h1>
+      <p class="lead">Nicht jeder Streit braucht ein Verfahren. Bei Nachbarschaftslärm oder Nutzungskonflikten auf Plätzen und in Parks vermitteln wir, bevor aus einem Ärgernis ein Fall wird.</p>
+    </div>
+
+    <div class="dept-layout">
+      <div>
+        <div class="focus-list">
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gruen)" stroke-width="1.8"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg>
+            <div><strong>Nachbarschaftslärm</strong><span>Wiederkehrender Streit um Ruhezeiten, bevor er zur Anzeige wird.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gruen)" stroke-width="1.8"><path d="M4 21l4-13h8l4 13" stroke-linejoin="round"/></svg>
+            <div><strong>Nutzungskonflikte im öffentlichen Raum</strong><span>Wenn sich unterschiedliche Gruppen einen Platz oder Park streitig machen.</span></div>
+          </div>
+          <div class="focus-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gruen)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6" stroke-linecap="round"/></svg>
+            <div><strong>Wiederkehrende Beschwerden</strong><span>Wenn eine Situation sich trotz einzelner Meldungen nicht löst.</span></div>
+          </div>
+        </div>
+
+        <div class="divider-gold"></div>
+        <div class="section-head" style="margin-top:36px;margin-bottom:20px;">
+          <p class="eyebrow gruen">So läuft eine Vermittlung ab</p>
+          <h2 style="font-size:1.5rem;">Drei Schritte zur Lösung</h2>
+        </div>
+        <div class="pillar-grid">
+          <div class="pillar"><h4>1. Meldung</h4><p>Sie schildern die Situation – wir sichten und ordnen ein, ob Vermittlung sinnvoll ist.</p></div>
+          <div class="pillar"><h4>2. Vermittlung</h4><p>Ein Gespräch vor Ort oder zwischen den Parteien, moderiert von unserem Team.</p></div>
+          <div class="pillar"><h4>3. Nachverfolgung</h4><p>Wir prüfen nach einiger Zeit, ob sich die Lage tatsächlich entspannt hat.</p></div>
+        </div>
+
+        <div class="widget-card">
+          <div class="widget-head">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12H5a2 2 0 00-2 2v5M15 12h4a2 2 0 012 2v5" stroke-linecap="round"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="7" r="3"/></svg></div>
+            <div><h3>Vermittlung anfragen</h3><p>Vertraulich – wir melden uns zur Abstimmung eines Gesprächstermins.</p></div>
+          </div>
+          <form class="report-form" data-success="success-konflikt">
+            <div class="form-grid">
+              <div class="field"><label for="k-art">Art des Konflikts</label>
+                <select id="k-art" required>
+                  <option value="">Bitte wählen</option>
+                  <option>Nachbarschaftslärm</option>
+                  <option>Konflikt in Park / auf Platz</option>
+                  <option>Wiederkehrende Beschwerde</option>
+                  <option>Sonstiges</option>
+                </select>
+              </div>
+              <div class="field"><label for="k-ort">Ort / Adresse</label><input id="k-ort" type="text" placeholder="Wo tritt der Konflikt auf?" required></div>
+              <div class="field full"><label for="k-text">Kurzbeschreibung</label><textarea id="k-text" placeholder="Was ist die Situation, seit wann besteht sie?"></textarea></div>
+              <div class="field full"><label for="k-kontakt">Rückruf gewünscht unter</label><input id="k-kontakt" type="tel" placeholder="Telefonnummer für Rückmeldung"></div>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary">Anfrage senden</button></div>
+          </form>
+          <div class="success-box" id="success-konflikt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Anfrage eingegangen</strong><p>Vorgangsnummer <span class="vgnr" id="vgnr-konflikt"></span> – wir melden uns zeitnah bei Ihnen.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="side-card">
+        <h4>Kontakt Konfliktmanagement</h4>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/></svg><div>Grottenau 1<span>86150 Augsburg</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2.1z"/></svg><div>0821 324-4201<span>Mo–Fr</span></div></div>
+        <p style="font-size:0.86rem;color:var(--ink-soft);margin-top:4px;">Alle Angaben werden vertraulich behandelt und nur zur Vermittlung genutzt.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-kontakt" data-view="kontakt">
+  <div class="wrap section">
+    <div class="breadcrumb"><button data-nav="start">Start</button> / <span>Kontakt</span></div>
+    <div class="dept-hero">
+      <p class="eyebrow">So erreichen Sie uns</p>
+      <h1>Kontakt &amp; Termin</h1>
+      <p class="lead">Persönlich in der Grottenau, telefonisch oder online mit reserviertem Termin – ganz ohne Warteschlange.</p>
+    </div>
+
+    <div class="kontakt-grid">
+      <div>
+        <div class="info-list">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><strong>Adresse</strong><span>Ordnungsamt Augsburg, Grottenau 1, 86150 Augsburg</span></div></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2.1z"/></svg><div><strong>Telefon &amp; Fax</strong><span>Tel. 0821 324-4201 oder -9231 · Fax 0821 324-9233</span></div></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6" stroke-linecap="round"/></svg><div><strong>E-Mail</strong><span>ordnungsamt@augsburg.de – für die Bußgeldstelle bitte das Kontaktformular nutzen</span></div></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg><div><strong>Öffnungszeiten</strong><span>Mo–Mi 7:30–16:30 Uhr · Do 7:30–17:30 Uhr · Fr 7:30–12:00 Uhr</span></div></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg><div><strong>Amtsleitung</strong><span>Herr Bleymaier</span></div></div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=10.8930%2C48.3610%2C10.9040%2C48.3695&amp;layer=mapnik&amp;marker=48.3652%2C10.8985" title="Karte: Ordnungsamt Augsburg, Grottenau 1" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="widget-card" id="termin-widget">
+      <div class="widget-head">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg></div>
+        <div><h3>Online-Termin buchen</h3><p>In drei Schritten reservieren – die Bestätigung erhalten Sie sofort.</p></div>
+      </div>
+      <div class="step-row">
+        <span class="step-pill active" id="step-1-pill">1 · Anliegen</span>
+        <span class="step-pill" id="step-2-pill">2 · Termin</span>
+        <span class="step-pill" id="step-3-pill">3 · Bestätigung</span>
+      </div>
+
+      <div class="field full" style="margin-bottom:22px;">
+        <label for="termin-anliegen">Ihr Anliegen</label>
+        <select id="termin-anliegen">
+          <option>Bußgeldstelle – Rückfrage oder Einspruch</option>
+          <option>Verkehrsüberwachung – allgemeine Anfrage</option>
+          <option>Gewerbe- oder Veranstaltungsanmeldung</option>
+          <option>Konfliktmanagement – Erstgespräch</option>
+          <option>Sonstiges Anliegen</option>
+        </select>
+      </div>
+
+      <p style="font-size:0.85rem;font-weight:600;margin-bottom:8px;">Datum wählen</p>
+      <div class="date-grid" id="termin-dates"></div>
+
+      <div id="slot-wrap" style="display:none;margin-top:22px;">
+        <p style="font-size:0.85rem;font-weight:600;margin-bottom:8px;">Uhrzeit wählen</p>
+        <div class="slot-grid" id="termin-slots"></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btn-termin-confirm" disabled>Termin bestätigen</button>
+      </div>
+
+      <div class="success-box" id="success-termin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>Termin reserviert</strong><p id="termin-summary-text">–</p><p style="margin-top:4px;">Termin-ID <span class="vgnr" id="termin-id"></span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-rechtliches" data-view="rechtliches">
+  <div class="wrap section">
+    <div class="breadcrumb"><button data-nav="start">Start</button> / <span>Rechtliches</span></div>
+    <h1 style="font-size:2rem;margin-bottom:36px;">Rechtliches</h1>
+
+    <div class="legal-block" id="legal-impressum">
+      <p class="eyebrow">§ 5 TMG</p>
+      <h2>Impressum</h2>
+      <p>Stadt Augsburg, vertreten durch den Oberbürgermeister · Rathausplatz 2, 86150 Augsburg</p>
+      <p>Zuständig für diesen Bereich: Ordnungsamt der Stadt Augsburg, Grottenau 1, 86150 Augsburg</p>
+      <div class="placeholder-note">Platzhaltertext für den Prototyp. Vor einem echten Launch muss dieser Abschnitt vom Rechtsamt der Stadt mit den verbindlichen Angaben (Vertretungsberechtigte, Aufsichtsbehörde, USt-IdNr. etc.) freigegeben werden.</div>
+    </div>
+
+    <div class="legal-block" id="legal-datenschutz">
+      <p class="eyebrow gruen">DSGVO</p>
+      <h2>Datenschutzerklärung</h2>
+      <p>Angaben zur Verarbeitung personenbezogener Daten bei Nutzung der Meldeformulare, der Terminbuchung und des Bußgeld-Vorgangschecks folgen an dieser Stelle.</p>
+      <div class="placeholder-note">Platzhaltertext. Muss vor Launch mit dem behördlichen Datenschutzbeauftragten abgestimmt werden – insbesondere für die Formular- und Zahlungsdaten.</div>
+    </div>
+
+    <div class="legal-block" id="legal-barrierefreiheit">
+      <p class="eyebrow">BITV 2.0</p>
+      <h2>Barrierefreiheitserklärung</h2>
+      <p>Diese Website wurde mit dem Ziel entwickelt, die Anforderungen der BITV 2.0 zu erfüllen: semantische Struktur, Tastaturbedienbarkeit, ausreichende Kontraste und reduzierte Bewegung auf Wunsch.</p>
+      <div class="placeholder-note">Vor Launch ist ein vollständiger Barrierefreiheits-Test inkl. Prüfbericht und Feedback-Mechanismus erforderlich.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>Ordnungsamt Augsburg</h5>
+        <p style="font-size:0.88rem;max-width:32ch;">Sicherheitsbehörde der Stadt Augsburg – für Verkehr, öffentlichen Raum und ein geordnetes Miteinander.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Bereiche</h5>
+        <ul>
+          <li><button data-nav="verkehr">Verkehrsüberwachung</button></li>
+          <li><button data-nav="tempo">Geschwindigkeit</button></li>
+          <li><button data-nav="ordnungsdienst">Ordnungsdienst</button></li>
+          <li><button data-nav="bussgeld">Bußgeldstelle</button></li>
+          <li><button data-nav="konflikt">Konfliktmanagement</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Kontakt</h5>
+        <ul>
+          <li>Grottenau 1, 86150 Augsburg</li>
+          <li>0821 324-4201</li>
+          <li>ordnungsamt@augsburg.de</li>
+          <li><button data-nav="kontakt">Termin buchen</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Rechtliches</h5>
+        <ul>
+          <li><button data-nav="rechtliches" data-anchor="legal-impressum">Impressum</button></li>
+          <li><button data-nav="rechtliches" data-anchor="legal-datenschutz">Datenschutz</button></li>
+          <li><button data-nav="rechtliches" data-anchor="legal-barrierefreiheit">Barrierefreiheit</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Stadt Augsburg · Ordnungsamt</span>
+      <span class="draft-tag">Design-Prototyp – Entwurfsstand</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function formatDateDE(d){ return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function genId(prefix){ const n = Math.floor(100000 + Math.random()*900000); return prefix + '-2026-' + n; }
+function hashStr(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))>>>0; } return h; }
+
+const navToggle = document.getElementById('navToggle');
+const mainNav = document.getElementById('mainNav');
+function closeMobileNav(){ mainNav.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }
+
+function showView(view, focus, anchor){
+  if(!view) return;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const target = document.getElementById('view-'+view);
+  if(target){ target.classList.add('active'); }
+  document.querySelectorAll('.main-nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.nav===view); });
+  closeMobileNav();
+  requestAnimationFrame(function(){
+    let scrollTarget = null;
+    if(anchor){ scrollTarget = document.getElementById(anchor); }
+    else if(focus==='termin'){ scrollTarget = document.getElementById('termin-widget'); }
+    else if(focus==='melden'){ scrollTarget = document.querySelector('.view.active .widget-card'); }
+    if(scrollTarget){ scrollTarget.scrollIntoView({behavior:'smooth', block:'start'}); }
+    else { window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+
+  document.querySelector('.main-nav button[data-nav="start"]').classList.add('active');
+
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      if(el.tagName==='A'){ e.preventDefault(); }
+      showView(el.dataset.nav, el.dataset.focus, el.dataset.anchor);
+    });
+  });
+
+  navToggle.addEventListener('click', function(){
+    const isOpen = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){ btn.parentElement.classList.toggle('open'); });
+  });
+
+  document.querySelectorAll('.file-drop').forEach(function(el){
+    el.addEventListener('click', function(){ el.textContent = 'Datei ausgewählt: foto_meldung.jpg'; });
+  });
+
+  document.querySelectorAll('.report-form').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      const successBox = document.getElementById(form.dataset.success);
+      const vgnrSpan = successBox.querySelector('.vgnr');
+      if(vgnrSpan){ vgnrSpan.textContent = genId('VG'); }
+      form.style.display = 'none';
+      successBox.classList.add('show');
+      successBox.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  });
+
+  /* ---- Bußgeld-Checker ---- */
+  const violations = ['Geschwindigkeitsüberschreitung innerorts','Halten auf einem Schwerbehinderten-Parkplatz','Parken im eingeschränkten Haltverbot','Nichtbeachten einer roten Ampel'];
+  const amounts = [35,50,70,100,115,160];
+  const bgForm = document.getElementById('form-bussgeld');
+  if(bgForm){
+    bgForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const az = document.getElementById('b-az').value.trim();
+      const name = document.getElementById('b-name').value.trim();
+      if(!az || !name){ return; }
+      const h = hashStr(az.toUpperCase()+name.toUpperCase());
+      const violation = violations[h % violations.length];
+      const amount = amounts[h % amounts.length];
+      const frist = new Date(); frist.setDate(frist.getDate()+14);
+      document.getElementById('res-az').textContent = az.toUpperCase();
+      document.getElementById('res-art').textContent = violation;
+      document.getElementById('res-betrag').textContent = amount.toFixed(2).replace('.',',') + ' €';
+      document.getElementById('res-frist').textContent = formatDateDE(frist);
+      const badge = document.getElementById('status-badge-bussgeld');
+      badge.textContent = 'Offen'; badge.className = 'status-badge status-offen';
+      document.getElementById('pay-form-wrap').style.display = 'none';
+      document.getElementById('success-bussgeld').classList.remove('show');
+      document.getElementById('result-bussgeld').classList.add('show');
+      document.getElementById('result-bussgeld').scrollIntoView({behavior:'smooth', block:'center'});
+    });
+    document.getElementById('btn-pay').addEventListener('click', function(){
+      document.getElementById('pay-form-wrap').style.display = 'block';
+    });
+    document.getElementById('btn-pay-confirm').addEventListener('click', function(){
+      const badge = document.getElementById('status-badge-bussgeld');
+      badge.textContent = 'Bezahlt'; badge.className = 'status-badge status-bezahlt';
+      document.getElementById('pay-form-wrap').style.display = 'none';
+      document.getElementById('success-bussgeld-title').textContent = 'Zahlung erfasst';
+      document.getElementById('success-bussgeld-text').textContent = 'Vielen Dank – der Vorgang wurde als bezahlt markiert (Demo, es wurden keine echten Daten verarbeitet).';
+      document.getElementById('success-bussgeld').classList.add('show');
+    });
+    document.getElementById('btn-einspruch').addEventListener('click', function(){
+      document.getElementById('success-bussgeld-title').textContent = 'Einspruch vermerkt';
+      document.getElementById('success-bussgeld-text').textContent = 'Ihr Einspruch wurde aufgenommen (Demo). Eine schriftliche Bestätigung folgt postalisch.';
+      document.getElementById('success-bussgeld').classList.add('show');
+    });
+  }
+
+  /* ---- Terminbuchung ---- */
+  const weekdayShort = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const allSlots = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30'];
+  let selectedDateLabel = null, selectedSlot = null;
+
+  function renderSlots(){
+    const wrap = document.getElementById('termin-slots');
+    wrap.innerHTML = '';
+    allSlots.forEach(function(t){
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'slot-chip'; btn.textContent = t;
+      if(Math.random() < 0.28){ btn.disabled = true; }
+      else { btn.addEventListener('click', function(){ selectSlot(btn, t); }); }
+      wrap.appendChild(btn);
+    });
+  }
+  function selectSlot(btn, t){
+    document.querySelectorAll('.slot-chip').forEach(c=>c.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSlot = t;
+    document.getElementById('step-3-pill').classList.add('active');
+    updateConfirmState();
+  }
+  function selectDate(chip){
+    document.querySelectorAll('.date-chip').forEach(c=>c.classList.remove('selected'));
+    chip.classList.add('selected');
+    selectedDateLabel = chip.dataset.label;
+    selectedSlot = null;
+    renderSlots();
+    document.getElementById('slot-wrap').style.display = 'block';
+    document.getElementById('step-2-pill').classList.add('active');
+    updateConfirmState();
+  }
+  function updateConfirmState(){
+    document.getElementById('btn-termin-confirm').disabled = !(selectedDateLabel && selectedSlot);
+  }
+  function renderTerminDates(){
+    const wrap = document.getElementById('termin-dates');
+    wrap.innerHTML = '';
+    let d = new Date(); d.setDate(d.getDate()+1);
+    let count = 0;
+    while(count < 10){
+      const day = d.getDay();
+      if(day !== 0 && day !== 6){
+        const chip = document.createElement('button');
+        chip.type = 'button'; chip.className = 'date-chip';
+        chip.innerHTML = '<span>'+weekdayShort[day]+'</span><strong>'+d.getDate()+'.'+(d.getMonth()+1)+'.</strong>';
+        chip.dataset.label = formatDateDE(new Date(d));
+        chip.addEventListener('click', function(){ selectDate(chip); });
+        wrap.appendChild(chip);
+        count++;
+      }
+      d.setDate(d.getDate()+1);
+    }
+  }
+  renderTerminDates();
+
+  const terminConfirmBtn = document.getElementById('btn-termin-confirm');
+  if(terminConfirmBtn){
+    terminConfirmBtn.addEventListener('click', function(){
+      const anliegen = document.getElementById('termin-anliegen').value;
+      const id = genId('T');
+      document.getElementById('termin-summary-text').textContent = 'Termin für „' + anliegen + '“ am ' + selectedDateLabel + ' um ' + selectedSlot + ' Uhr.';
+      document.getElementById('termin-id').textContent = id;
+      document.getElementById('success-termin').classList.add('show');
+      this.disabled = true;
+    });
+  }
+
+});
+</script>
+</body>
+</html>
